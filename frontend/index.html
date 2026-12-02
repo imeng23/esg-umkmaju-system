@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UMKMAJU - Sistem pencatatan keuangan dan pemantauan ESG untuk UMKM.">
+  <title>UMKMAJU | ESG UMKM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="dashboard">UMKMAJU</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-link active" data-page="dashboard">Dashboard</button>
+      <button class="nav-link" data-page="transaksi">Transaksi</button>
+      <button class="nav-link" data-page="jurnal">Jurnal Umum</button>
+      <button class="nav-link" data-page="laporan">Laporan</button>
+      <button class="nav-link" data-page="grafik">Grafik ESG</button>
+      <button class="nav-link" data-page="reward">Poin Reward</button>
+      <button class="nav-link" data-page="edukasi">Edukasi</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-heading dashboard-heading">
+        <div><p class="eyebrow">RINGKASAN USAHA</p><h1>Dashboard</h1><p class="muted">Ringkasan ESG usaha Anda per akhir <span id="dashboardMonth">Oktober 2026</span>.</p></div>
+        <span class="date-pill">UMKMAJU • ESG UMKM</span>
+      </div>
+      <div class="alert alert-danger" id="dashboardAlert"><span class="alert-symbol">!</span><div><strong>Nilai ESG turun dari 58 menjadi 41.</strong><br>Nilai di bawah standar minimal Good (45). Poin bulan ini tidak diperoleh.</div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Nilai ESG Oktober</span><strong class="stat-number">41<small>/100</small></strong><span class="tag tag-pink">Partial</span></article>
+        <article class="stat-card"><span>Saldo poin reward</span><strong class="stat-number" id="dashboardPoints">300</strong><span class="muted">Setara <b id="dashboardPointRupiah">Rp300.000</b></span></article>
+        <article class="stat-card"><span>Perubahan dari bulan lalu</span><strong class="stat-number negative">-12</strong><span class="muted">September: 53 (Good)</span></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-title"><h2>Tren nilai ESG</h2><button class="text-button" data-page="grafik">Lihat grafik lengkap ↗</button></div>
+          <div class="mini-chart" id="dashboardChart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h2>Saran Perbaikan</h2><span class="tag tag-pink">Nilai di bawah 45</span></div>
+          <ul class="suggestions"><li>Gunakan plastik ramah lingkungan</li><li>Evaluasi upah pekerja</li><li>Perbaiki pencatatan keuangan</li><li>Hemat listrik tanpa mengganggu operasional</li></ul>
+        </article>
+      </div>
+      <div class="three-grid bottom-cards">
+        <article class="panel promo"><h2>Poin reward</h2><p>Tukar poin jadi voucher belanja atau cairkan akhir tahun.</p><button class="btn btn-primary" data-page="reward">Tukar poin</button></article>
+        <article class="panel promo"><h2>Edukasi</h2><p>Video tutorial, pencatatan keuangan, dan perpajakan UMKM.</p><button class="btn btn-outline" data-page="edukasi">Buka edukasi</button></article>
+        <article class="panel promo"><h2>Informasi terbaru</h2><p>[JUDUL BERITA UMKM]</p><p>[JUDUL PERATURAN PAJAK]</p></article>
+      </div>
+    </section>
+
+    <!-- TRANSAKSI -->
+    <section class="page" id="page-transaksi">
+      <div class="page-heading"><div><p class="eyebrow">PENCATATAN KEUANGAN</p><h1>Input Transaksi Manual</h1><p class="muted">Catat transaksi selama satu bulan. Jurnal umum dan laporan keuangan dibuat otomatis.</p></div><span class="date-pill">Oktober 2026</span></div>
+      <div class="transaction-layout">
+        <article class="panel">
+          <h2>Tambah Transaksi</h2>
+          <form id="transactionForm" class="transaction-form">
+            <label for="txDate">Tanggal</label><input id="txDate" type="date" value="2026-10-28" required>
+            <div class="segmented" role="group" aria-label="Jenis transaksi"><button type="button" class="segment active" data-kind="Pemasukan">Pemasukan</button><button type="button" class="segment" data-kind="Pengeluaran">Pengeluaran</button></div>
+            <input type="hidden" id="txKind" value="Pemasukan">
+            <label for="txCategory">Kategori</label><select id="txCategory" required><option>Penjualan</option><option>Jasa</option><option>Modal</option><option>Gaji</option><option>Perlengkapan</option><option>Listrik</option><option>Sewa</option><option>Bahan baku</option><option>Lainnya</option></select>
+            <label for="txDescription">Keterangan</label><input id="txDescription" type="text" placeholder="Contoh: Penjualan tunai" required>
+            <label for="txAmount">Jumlah (Rp)</label><input id="txAmount" type="number" min="1" step="1" placeholder="Contoh: 2700000" required>
+            <button class="btn btn-primary btn-full" type="submit">Simpan Transaksi</button>
+          </form>
+        </article>
+        <article class="panel table-panel">
+          <div class="panel-title"><h2>Daftar transaksi Oktober</h2><span class="muted small" id="transactionCount">7 transaksi</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th class="align-right">Jumlah</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+        </article>
+      </div>
+      <div class="three-grid totals-grid">
+        <article class="stat-card"><span>Total pemasukan</span><strong id="totalIncome">Rp9.700.000</strong></article>
+        <article class="stat-card"><span>Total pengeluaran</span><strong id="totalExpense">Rp2.300.000</strong></article>
+        <article class="stat-card"><span>Selisih bulan ini</span><strong class="positive" id="netTotal">Rp7.400.000</strong></article>
+      </div>
+      <div class="action-banner"><div><strong>Semua transaksi bulan ini sudah dicatat?</strong><p class="muted">Jurnal umum dan laporan keuangan Oktober akan dibuat dari transaksi di atas.</p></div><button class="btn btn-dark" id="createJournal">Buat jurnal →</button></div>
+    </section>
+
+    <!-- JURNAL -->
+    <section class="page" id="page-jurnal">
+      <div class="page-heading"><div><p class="eyebrow">SIKLUS AKUNTANSI</p><h1>Jurnal Umum</h1><p class="muted" id="journalSubtitle">Dibuat otomatis dari transaksi Oktober 2026.</p></div><div class="heading-actions"><button class="btn btn-outline" id="exportJournal">Unduh Excel/CSV</button><button class="btn btn-outline" id="printJournal">Unduh PDF</button></div></div>
+      <article class="panel table-panel">
+        <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Akun</th><th>Keterangan</th><th class="align-right">Debit</th><th class="align-right">Kredit</th></tr></thead><tbody id="journalRows"></tbody><tfoot><tr><th colspan="3">Total</th><th class="align-right" id="journalDebit">Rp0</th><th class="align-right" id="journalCredit">Rp0</th></tr></tfoot></table></div>
+      </article>
+      <div class="action-banner"><div><strong>Jurnal umum sudah dibuat</strong><p class="muted">Lanjutkan untuk melihat laporan keuangan usaha.</p></div><button class="btn btn-dark" id="createReport">Buat laporan →</button></div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="page" id="page-laporan">
+      <div class="page-heading"><div><p class="eyebrow">HASIL PENCATATAN</p><h1>Laporan Keuangan</h1><p class="muted">Periode 1–31 Oktober 2026, dihasilkan dari jurnal umum.</p></div><button class="btn btn-outline" id="printReport">Unduh PDF</button></div>
+      <div class="report-tabs"><button class="report-tab active" data-report="income">Laba Rugi</button><button class="report-tab" data-report="position">Posisi Keuangan</button><button class="report-tab" data-report="cash">Arus Kas</button></div>
+      <div class="report-grid">
+        <article class="panel report-panel" id="reportMain"></article>
+        <article class="panel report-panel" id="reportSide"></article>
+      </div>
+      <div class="three-grid totals-grid">
+        <article class="stat-card"><span>Kas masuk</span><strong id="cashIn">Rp0</strong></article>
+        <article class="stat-card"><span>Kas keluar</span><strong id="cashOut">Rp0</strong></article>
+        <article class="stat-card"><span>Kenaikan kas bersih</span><strong class="positive" id="cashNet">Rp0</strong></article>
+      </div>
+      <p class="note">Catatan: contoh laporan sederhana ini belum memuat modal awal, piutang, persediaan, aset tetap, dan utang. Sesuaikan klasifikasi akun dengan transaksi sebenarnya.</p>
+    </section>
+
+    <!-- GRAFIK ESG -->
+    <section class="page" id="page-grafik">
+      <div class="page-heading"><div><p class="eyebrow">KINERJA KEBERLANJUTAN</p><h1>Grafik ESG Bulanan</h1><p class="muted">Perbandingan nilai ESG di akhir setiap bulan. Data contoh.</p></div><span class="date-pill">Mei – Oktober 2026</span></div>
+      <div class="alert alert-danger"><span class="alert-symbol">!</span><div><strong>Nilai ESG turun 12 poin dari bulan lalu (53 menjadi 41).</strong><br>Nilai Anda berada di bawah standar minimal Good (45). Lihat rekomendasi perbaikan di bawah.</div></div>
+      <div class="esg-layout">
+        <article class="panel"><h2>Nilai ESG per bulan</h2><div class="large-chart" id="largeChart"></div><div class="chart-legend"><span><i class="legend-dot"></i> Nilai ESG</span><span><i class="legend-line"></i> Batas minimal Good: 45</span></div></article>
+        <div class="stacked-panels">
+          <article class="panel esg-current"><span>Oktober 2026</span><strong>41<small>/100</small></strong><span class="tag tag-pink">Partial</span><p class="muted">Bulan lalu: 53 (Good)<br><b class="negative">Turun 12 poin</b></p></article>
+          <article class="panel"><h2>Kategori nilai ESG</h2><div class="category-grid"><span class="cat poor">Poor<br>0–24</span><span class="cat good">Good<br>45–64</span><span class="cat outstanding">Outstanding<br>85–100</span><span class="cat partial">Partial<br>25–44</span><span class="cat excellent">Excellent<br>65–84</span></div></article>
+        </div>
+      </div>
+      <article class="panel recommendation-panel"><h2>Rekomendasi perbaikan</h2><p class="muted">Muncul karena nilai di bawah 45</p><div class="four-grid"><div><b>Plastik ramah lingkungan</b><p>Ganti kemasan plastik sekali pakai dengan bahan ramah lingkungan.</p></div><div><b>Evaluasi upah pekerja</b><p>Tinjau kesesuaian upah pekerja dengan ketentuan yang berlaku.</p></div><div><b>Perbaiki pencatatan keuangan</b><p>Catat pemasukan dan pengeluaran secara rutin dan terpisah dari kas pribadi.</p></div><div><b>Hemat listrik</b><p>Kurangi pemakaian listrik tanpa mengganggu operasional usaha.</p></div></div></article>
+    </section>
+
+    <!-- REWARD -->
+    <section class="page" id="page-reward">
+      <div class="page-heading"><div><p class="eyebrow">APRESIASI USAHA</p><h1>Poin Reward ESG</h1><p class="muted">Poin diberikan setiap akhir bulan sesuai kategori nilai ESG. 1 poin = Rp1.000. Data contoh.</p></div></div>
+      <div class="three-grid stats-grid">
+        <article class="stat-card"><span>Saldo poin</span><strong class="stat-number positive" id="rewardBalance">300</strong><span class="muted" id="rewardRupiah">setara Rp300.000</span></article>
+        <article class="stat-card"><span>Poin Oktober 2026</span><strong class="stat-number">0</strong><span class="muted">Nilai 41, di bawah Good</span></article>
+        <article class="stat-card"><span>Jika Outstanding 12 bulan</span><strong class="stat-number">1200</strong><span class="muted">setara Rp1.200.000</span></article>
+      </div>
+      <div class="alert alert-danger"><span class="alert-symbol">!</span><div><strong>Nilai ESG Anda turun bulan ini.</strong><br>Poin tetap dihitung sesuai kategori terbaru. Karena nilai di bawah Good, tidak ada poin untuk Oktober.</div></div>
+      <div class="reward-layout">
+        <article class="panel"><h2>Riwayat Poin</h2><div class="table-wrap"><table><thead><tr><th>Bulan</th><th>Nilai</th><th>Kategori</th><th class="align-right">Poin</th></tr></thead><tbody id="rewardHistory"></tbody></table></div></article>
+        <div class="stacked-panels">
+          <article class="panel"><h2>Tukar Poin</h2><p class="muted small">Saldo berkurang otomatis setiap penukaran.</p><label for="redeemAmount">Jumlah poin</label><input type="number" min="1" step="1" id="redeemAmount" value="100"><p class="muted" id="redeemPreview">Nilai Rp100.000 · Sisa saldo 200 poin</p><div class="button-stack"><button class="btn btn-primary" id="redeemVoucher">Tukar voucher belanja</button><button class="btn btn-outline" id="redeemCash">Cairkan uang (akhir tahun)</button></div><p class="small muted" id="redeemMessage" aria-live="polite"></p></article>
+          <article class="panel"><h2>Aturan Poin</h2><div class="rules"><span class="tag tag-green">Good</span><span>45–64</span><b>50 poin</b><span class="tag tag-green">Excellent</span><span>65–84</span><b>75 poin</b><span class="tag tag-green">Outstanding</span><span>85–100</span><b>100 poin</b><span class="tag tag-pink">Partial</span><span>0–44</span><b>0 poin</b></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUKASI -->
+    <section class="page" id="page-edukasi">
+      <div class="page-heading"><div><p class="eyebrow">PENGETAHUAN UMKM</p><h1>Pusat Edukasi dan Informasi UMKM</h1><p class="muted">Belajar menggunakan web, mencatat keuangan, memahami pajak, dan ikuti kabar terbaru.</p></div></div>
+      <div class="report-tabs"><button class="report-tab active" data-edu="education">Edukasi</button><button class="report-tab" data-edu="information">Informasi</button></div>
+      <div id="educationContent">
+        <div class="welcome-banner"><div><h2>Selamat datang di ESG UMKM</h2><p>Mulai dengan video tutorial penggunaan web. Video ini tetap bisa Anda buka kapan saja lewat menu Edukasi.</p></div><button class="btn btn-dark" data-video="Tutorial penggunaan web">Tonton tutorial</button></div>
+        <h2 class="section-title">Edukasi</h2>
+        <div class="three-grid education-grid">
+          <article class="panel video-card"><button class="video-thumb" data-video="Tutorial penggunaan web" aria-label="Putar tutorial penggunaan web">▶</button><h3>Tutorial penggunaan web</h3><p class="muted">Pengenalan fitur untuk pengguna baru</p></article>
+          <article class="panel video-card"><button class="video-thumb" data-video="Panduan pencatatan laporan keuangan" aria-label="Putar panduan pencatatan laporan keuangan">▶</button><h3>Panduan pencatatan laporan keuangan</h3><p class="muted">Mencatat pemasukan dan pengeluaran usaha</p></article>
+          <article class="panel video-card"><button class="video-thumb" data-video="Kewajiban perpajakan UMKM" aria-label="Putar kewajiban perpajakan UMKM">▶</button><h3>Kewajiban perpajakan UMKM</h3><p class="muted">Memahami pajak yang perlu dipenuhi</p></article>
+        </div>
+      </div>
+      <div id="informationContent" hidden>
+        <article class="panel"><h2>Informasi</h2><p class="muted">Berita dan peraturan yang diperbarui secara berkala.</p><div class="info-item"><div class="info-thumb"></div><div><span class="tag tag-green">Perkembangan UMKM</span><h3>[JUDUL BERITA]</h3><p class="muted">[TANGGAL] · [RINGKASAN SINGKAT]</p></div><a href="#" class="text-button">Baca</a></div><div class="info-item"><div class="info-thumb"></div><div><span class="tag tag-green">Peraturan Perpajakan</span><h3>[JUDUL PERATURAN]</h3><p class="muted">[TANGGAL] · [RINGKASAN SINGKAT]</p></div><a href="#" class="text-button">Baca</a></div></article>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="videoModal" aria-hidden="true"><div class="modal-card"><button class="modal-close" id="closeModal" aria-label="Tutup">×</button><div class="video-placeholder">▶</div><h2 id="modalTitle">Materi edukasi</h2><p class="muted">Tambahkan tautan video edukasi milik UMKMAJU pada bagian konfigurasi aplikasi.</p></div></div>
+  <footer>© 2026 UMKMAJU · Sistem pencatatan dan pemantauan ESG UMKM</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
